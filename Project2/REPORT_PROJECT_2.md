@@ -15,7 +15,8 @@
 2. [Phân tích cấu trúc dữ liệu](#2-phân-tích-cấu-trúc-dữ-liệu)
 3. [Phân tích các hàm](#3-phân-tích-các-hàm)
 4. [Phân tích hàm main](#4-phân-tích-hàm-main)
-5. [Kết quả thực thi](#5-kết-quả-thực-thi)
+5. [Cài đặt chương trình](#5-cài-đặt-chương-trình)
+6. [Test case](#6-test-case)
 
 ---
 
@@ -307,95 +308,176 @@ return 0;
 
 ---
 
-## 5. KẾT QUẢ THỰC THI
+## 5. CÀI ĐẶT CHƯƠNG TRÌNH
 
-### 5.1. Mô tả kịch bản kiểm thử
+### 5.1. Biên dịch chương trình
 
-**Input:** Một mảng số nguyên ngẫu nhiên
+**Lệnh biên dịch trên Linux/Unix:**
 
-**Ví dụ:**
-- Số lượng phần tử: 10
-- Các phần tử: 64 34 25 12 22 11 90 88 45 50
+```bash
+gcc -o multi_sort multi_sort.c -lpthread -lncurses
+```
 
-### 5.2. Các bước thực thi
+**Giải thích các tùy chọn:**
+- `-o multi_sort`: Chỉ định tên file thực thi đầu ra
+- `multi_sort.c`: File mã nguồn
+- `-lpthread`: Liên kết thư viện POSIX Threads
+- `-lncurses`: Liên kết thư viện ncurses để hiển thị giao diện
 
-1. **Nhập dữ liệu**
+### 5.2. Chạy chương trình
 
+```bash
+./multi_sort
+```
+
+### 5.3. Các bước thực thi
+
+1. Chạy chương trình
+2. Nhập số lượng phần tử của mảng
+3. Nhập các phần tử (cách nhau bởi khoảng trắng)
+4. Quan sát quá trình sắp xếp và trộn trên giao diện ncurses
+5. Nhấn Enter để thoát chương trình
+
+_[Chèn ảnh chụp màn hình lệnh biên dịch và chạy ở đây]_
+
+---
+
+## 6. TEST CASE
+
+### Test Case 1: Mảng ngẫu nhiên cơ bản
+
+**Input:**
 ```
 Nhap so luong phan tu cua mang: 10
 Nhap 10 phan tu (cach nhau bang khoang trang): 64 34 25 12 22 11 90 88 45 50
 ```
 
-_[Chèn ảnh chụp màn hình nhập dữ liệu ở đây]_
+**Quá trình thực thi:**
+- **Mảng ban đầu:** [64, 34, 25, 12, 22, 11, 90, 88, 45, 50]
+- **Sublist 0 (index 0-4):** [64, 34, 25, 12, 22] → Sau khi sắp xếp: [12, 22, 25, 34, 64]
+- **Sublist 1 (index 5-9):** [11, 90, 88, 45, 50] → Sau khi sắp xếp: [11, 45, 50, 88, 90]
+- **Kết quả trộn:** [11, 12, 22, 25, 34, 45, 50, 64, 88, 90]
+
+**Expected Output:** Mảng được sắp xếp hoàn toàn theo thứ tự tăng dần
+
+_[Chèn ảnh chụp màn hình Test Case 1 ở đây]_
 
 ---
 
-2. **Hiển thị mảng ban đầu**
+### Test Case 2: Mảng đã sắp xếp
 
-Giao diện ncurses hiển thị:
-- Tiêu đề: "PROJECT 2: MULTITHREADED SORTING"
-- Hộp "ORIGINAL LIST" chứa mảng ban đầu chưa sắp xếp
+**Input:**
+```
+Nhap so luong phan tu cua mang: 8
+Nhap 8 phan tu (cach nhau bang khoang trang): 1 2 3 4 5 6 7 8
+```
 
-_[Chèn ảnh chụp màn hình mảng ban đầu ở đây]_
+**Quá trình thực thi:**
+- **Mảng ban đầu:** [1, 2, 3, 4, 5, 6, 7, 8]
+- **Sublist 0 (index 0-3):** [1, 2, 3, 4] → Sau khi sắp xếp: [1, 2, 3, 4]
+- **Sublist 1 (index 4-7):** [5, 6, 7, 8] → Sau khi sắp xếp: [5, 6, 7, 8]
+- **Kết quả trộn:** [1, 2, 3, 4, 5, 6, 7, 8]
 
----
+**Expected Output:** Mảng vẫn giữ nguyên thứ tự
 
-3. **Quá trình sắp xếp song song**
-
-Hai luồng thực thi đồng thời:
-- **Luồng 1 (Sublist 0):** Sắp xếp phần tử từ index 0-4: [64, 34, 25, 12, 22]
-- **Luồng 2 (Sublist 1):** Sắp xếp phần tử từ index 5-9: [11, 90, 88, 45, 50]
-
-Trạng thái hiển thị: "Status: Sorting..."
-
-_[Chèn ảnh chụp màn hình đang sắp xếp ở đây]_
+_[Chèn ảnh chụp màn hình Test Case 2 ở đây]_
 
 ---
 
-4. **Kết quả sau khi sắp xếp**
+### Test Case 3: Mảng sắp xếp ngược
 
-Sau 2 giây, hai mảng con đã được sắp xếp:
-- **Sublist 0:** [12, 22, 25, 34, 64]
-- **Sublist 1:** [11, 45, 50, 88, 90]
+**Input:**
+```
+Nhap so luong phan tu cua mang: 6
+Nhap 6 phan tu (cach nhau bang khoang trang): 9 7 5 3 1 0
+```
 
-Trạng thái: "Status: Done!"
+**Quá trình thực thi:**
+- **Mảng ban đầu:** [9, 7, 5, 3, 1, 0]
+- **Sublist 0 (index 0-2):** [9, 7, 5] → Sau khi sắp xếp: [5, 7, 9]
+- **Sublist 1 (index 3-5):** [3, 1, 0] → Sau khi sắp xếp: [0, 1, 3]
+- **Kết quả trộn:** [0, 1, 3, 5, 7, 9]
 
-_[Chèn ảnh chụp màn hình hai mảng con đã sắp xếp ở đây]_
+**Expected Output:** Mảng được đảo ngược hoàn toàn
 
----
-
-5. **Quá trình trộn**
-
-Luồng thứ ba bắt đầu trộn hai mảng con:
-Trạng thái: "Status: Merging result..."
-
-_[Chèn ảnh chụp màn hình đang trộn ở đây]_
-
----
-
-6. **Kết quả cuối cùng**
-
-Mảng đã được sắp xếp hoàn toàn:
-**FINAL SORTED LIST:** [11, 12, 22, 25, 34, 45, 50, 64, 88, 90]
-
-Trạng thái: "Status: Complete!"
-
-_[Chèn ảnh chụp màn hình kết quả cuối cùng ở đây]_
+_[Chèn ảnh chụp màn hình Test Case 3 ở đây]_
 
 ---
 
-### 5.3. Phân tích kết quả
+### Test Case 4: Mảng có phần tử trùng lặp
 
-**Độ chính xác:** Mảng được sắp xếp hoàn toàn theo thứ tự tăng dần
+**Input:**
+```
+Nhap so luong phan tu cua mang: 10
+Nhap 10 phan tu (cach nhau bang khoang trang): 5 2 8 2 9 1 5 3 8 1
+```
 
-**Thời gian thực thi:**
-- Giai đoạn sắp xếp: ~2 giây (hai luồng chạy song song)
-- Giai đoạn trộn: ~1 giây
+**Quá trình thực thi:**
+- **Mảng ban đầu:** [5, 2, 8, 2, 9, 1, 5, 3, 8, 1]
+- **Sublist 0 (index 0-4):** [5, 2, 8, 2, 9] → Sau khi sắp xếp: [2, 2, 5, 8, 9]
+- **Sublist 1 (index 5-9):** [1, 5, 3, 8, 1] → Sau khi sắp xếp: [1, 1, 3, 5, 8]
+- **Kết quả trộn:** [1, 1, 2, 2, 3, 5, 5, 8, 8, 9]
+
+**Expected Output:** Các phần tử trùng lặp được sắp xếp đúng vị trí
+
+_[Chèn ảnh chụp màn hình Test Case 4 ở đây]_
+
+---
+
+### Test Case 5: Mảng có số âm
+
+**Input:**
+```
+Nhap so luong phan tu cua mang: 8
+Nhap 8 phan tu (cach nhau bang khoang trang): -5 3 -2 8 -9 0 4 -1
+```
+
+**Quá trình thực thi:**
+- **Mảng ban đầu:** [-5, 3, -2, 8, -9, 0, 4, -1]
+- **Sublist 0 (index 0-3):** [-5, 3, -2, 8] → Sau khi sắp xếp: [-5, -2, 3, 8]
+- **Sublist 1 (index 4-7):** [-9, 0, 4, -1] → Sau khi sắp xếp: [-9, -1, 0, 4]
+- **Kết quả trộn:** [-9, -5, -2, -1, 0, 3, 4, 8]
+
+**Expected Output:** Số âm được sắp xếp đúng thứ tự
+
+_[Chèn ảnh chụp màn hình Test Case 5 ở đây]_
+
+---
+
+### Test Case 6: Mảng nhỏ (2 phần tử)
+
+**Input:**
+```
+Nhap so luong phan tu cua mang: 2
+Nhap 2 phan tu (cach nhau bang khoang trang): 10 5
+```
+
+**Quá trình thực thi:**
+- **Mảng ban đầu:** [10, 5]
+- **Sublist 0 (index 0):** [10] → Sau khi sắp xếp: [10]
+- **Sublist 1 (index 1):** [5] → Sau khi sắp xếp: [5]
+- **Kết quả trộn:** [5, 10]
+
+**Expected Output:** Hoạt động đúng với mảng tối thiểu
+
+_[Chèn ảnh chụp màn hình Test Case 6 ở đây]_
+
+---
+
+### Phân tích kết quả
+
+**Độ chính xác:** Chương trình sắp xếp đúng trong tất cả các test case
+
+**Tính ổn định:** Thuật toán Bubble Sort là stable sort, giữ nguyên thứ tự tương đối của các phần tử có giá trị bằng nhau
+
+**Hiệu năng:**
+- Thời gian sắp xếp: ~2 giây (song song trên 2 luồng)
+- Thời gian trộn: ~1 giây
 - Tổng thời gian: ~3 giây
 
 **Ưu điểm của đa luồng:**
-- Nếu sắp xếp tuần tự cả mảng: ~4 giây
-- Với đa luồng: ~3 giây (tiết kiệm ~25% thời gian)
+- Nếu sắp xếp tuần tự: O(n²) × 2 = 2 lần bubble sort độc lập
+- Với đa luồng: O(n²) + O(n) = thực thi song song, tiết kiệm thời gian
 
 **Tính đúng đắn:**
 - Không có race condition vì hai luồng làm việc trên phạm vi riêng biệt
@@ -404,44 +486,7 @@ _[Chèn ảnh chụp màn hình kết quả cuối cùng ở đây]_
 
 ---
 
-### 5.4. Biên dịch và chạy chương trình
-
-**Lệnh biên dịch:**
-
-```bash
-gcc -o multi_sort multi_sort.c -lpthread -lncurses
-```
-
-**Giải thích các tùy chọn:**
-- `-o multi_sort`: Tên file thực thi đầu ra
-- `-lpthread`: Liên kết thư viện pthread
-- `-lncurses`: Liên kết thư viện ncurses
-
-**Lệnh chạy:**
-
-```bash
-./multi_sort
-```
-
-_[Chèn ảnh chụp màn hình lệnh biên dịch và chạy ở đây]_
-
----
-
-### 5.5. Kết luận
-
-Chương trình đã thực hiện thành công các yêu cầu của Project 2:
-- ✅ Chia mảng thành hai phần bằng nhau
-- ✅ Sử dụng hai luồng sắp xếp song song
-- ✅ Sử dụng luồng thứ ba để trộn kết quả
-- ✅ Chia sẻ dữ liệu thông qua mảng toàn cục
-- ✅ Đồng bộ hóa chính xác giữa các luồng
-- ✅ Hiển thị kết quả trực quan
-
-Chương trình minh họa rõ ràng các khái niệm về lập trình đa luồng, đồng bộ hóa, và chia sẻ bộ nhớ trong hệ điều hành.
-
----
-
-**HẾT
+**HẾT**
 
 Hai luồng độc lập được tạo ra, mỗi luồng chịu trách nhiệm sắp xếp một nửa của mảng toàn cục. Các luồng này hoạt động song song, không can thiệp vào vùng dữ liệu của nhau. Mỗi luồng nhận tham số bao gồm:
 
