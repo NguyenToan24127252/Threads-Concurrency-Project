@@ -1,4 +1,4 @@
-# 🧵 Threads & Concurrency - Đồ Án Điểm Cộng
+# Threads & Concurrency - Đồ Án Điểm Cộng
 
 [![C](https://img.shields.io/badge/C-00599C?style=flat&logo=c&logoColor=white)](https://en.wikipedia.org/wiki/C_(programming_language))
 [![Java](https://img.shields.io/badge/Java-ED8B00?style=flat&logo=openjdk&logoColor=white)](https://www.oracle.com/java/)
