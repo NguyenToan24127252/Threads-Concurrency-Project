@@ -115,7 +115,7 @@ int main() {
     for (int i = 0; i < total_size; i++)
         scanf("%d", &original[i]);
 
-    /* ===== NCURSES ===== */
+
     initscr();
     start_color();
     init_pair(1, COLOR_CYAN, COLOR_BLACK);
@@ -126,8 +126,7 @@ int main() {
 
     mvprintw(1, 20, "PROJECT 2: MULTITHREADED SORTING");
 
-    draw_pretty_box(3, 20, "ORIGINAL LIST",
-                    original, total_size, 1);
+    draw_pretty_box(3, 20, "ORIGINAL LIST", original, total_size, 1);
 
     int mid = total_size / 2;
 
